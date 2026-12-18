@@ -1,0 +1,19 @@
+/ {
+	zephyr,user {
+		/* CS=F13, DC=D15, RST=F12 OLED */
+		disp-cs-gpios  = <&gpiof 13 GPIO_ACTIVE_HIGH>;
+		disp-dc-gpios  = <&gpiod 15 GPIO_ACTIVE_HIGH>;
+		disp-rst-gpios = <&gpiof 12 GPIO_ACTIVE_HIGH>;
+
+		/* GPIOC 8, 9, 10 Encoder */
+		extra-gpios = <&gpioc 8 GPIO_ACTIVE_HIGH>,
+					  <&gpioc 9 GPIO_ACTIVE_HIGH>,
+					  <&gpioc 10 GPIO_ACTIVE_HIGH>;
+	};
+};
+
+&spi1 {
+	pinctrl-0 = <&spi1_sck_pb3 &spi1_miso_pb4 &spi1_mosi_pb5>;
+	pinctrl-names = "default";
+	status = "okay";
+};

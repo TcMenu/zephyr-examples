@@ -1,0 +1,11 @@
+# Zephyr build outputs
+build/
+build_*/
+cmake-build-*/
+
+# macOS
+.DS_Store
+
+# IDEs
+.idea/
+.vscode/
